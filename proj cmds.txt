@@ -1,0 +1,9 @@
+mosquitto -c infra/mosquitto.conf -v
+
+powershell -ExecutionPolicy Bypass -File tools\sync_firmware_common.ps1
+
+python hub\main.py
+
+python -m hub.tools.run_beacon 
+
+python -m hub.tools.gps_status
