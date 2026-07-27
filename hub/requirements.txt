@@ -1,0 +1,27 @@
+# ---- Synapse hub dependencies -------------------------------------------
+
+# Transport (Part 1)
+aiomqtt>=2.3.0
+pyyaml>=6.0
+
+# AI stack (Part 4)
+faster-whisper>=1.0.0       # local STT on RTX 4070 (CUDA)
+ollama>=0.3.0               # client for the local Ollama server
+
+# Navigation (Part 4)
+osmnx>=1.9.0                # pulls campus walking graph from OpenStreetMap
+networkx>=3.2
+
+# Audio / DSP
+numpy>=1.26
+soundfile>=0.12             # WAV I/O for voice enrollment
+
+# Natural language time parsing ("5 PM today", "kal subah 9 baje")
+dateparser>=1.2.0
+
+# Speaker identification (Part 4)
+speechbrain>=1.0.0
+# Install torch with the CUDA 12.1 wheel index for the 4070:
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu121
+torch>=2.2
+torchaudio>=2.2
