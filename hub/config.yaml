@@ -1,0 +1,60 @@
+# ---- Synapse hub configuration --------------------------------------------
+
+mqtt:
+  host: "127.0.0.1"
+  port: 1883
+
+audio_tcp:
+  host: "0.0.0.0"
+  port: 5005
+
+scheduler:
+  db_path: "data/synapse.db"
+
+# AI is OFF until Part 4b modules are installed. Trigger CLI works without it.
+ai:
+  enabled: true
+  stt:
+    model_size: "medium"         # tiny | base | small | medium | large-v3
+    device: "cuda"
+    compute_type: "float16"      # float16 (4070) | int8 (CPU fallback)
+    language: null               # null = auto-detect Urdu/English
+    translate_to_english: true   # Whisper translates non-English speech to English
+                                 # so the LLM never has to handle Urdu. Set false
+                                 # if you want raw-language transcripts in logs.
+    # Silero NN VAD inside Whisper. If transcripts come back empty even
+    # though the recorded WAV sounds clear, the threshold is too strict:
+    #   0.5  - strict (Silero default; drops quiet speech)
+    #   0.3  - balanced (current default)
+    #   0.2  - very lenient
+    #   set vad_filter: false to disable and trust only the Locket's VAD
+    vad_filter: true
+    vad_threshold: 0.3
+    vad_min_speech_ms: 200
+    silence_close_ms: 800        # flush buffer this long after last frame
+    min_segment_ms: 600          # ignore tiny utterances
+    max_segment_ms: 8000         # hard cut at this length
+  nlp:
+    ollama_url: "http://127.0.0.1:11434"
+    model: "qwen2.5:7b-instruct"
+    timeout_s: 30
+  speaker_id:
+    enabled: false
+    voices_path: "data/voices.json"
+    similarity_threshold: 0.55
+
+nav:
+  # Preferred: point-based fetch (works for any location). Centre this on the
+  # midpoint of the area you plan to walk; pick a radius wide enough to cover
+  # start AND destination, plus margin. ~5 km covers most of central Islamabad.
+  center: [33.6427, 73.0046]      # roughly between G-11 and H-11 sectors
+  radius_m: 5000
+
+  # Fallback: place-based fetch. Comment out 'center' above to use this path.
+  # Only works when Nominatim returns a (Multi)Polygon for the name.
+  place: "FAST NUCES Islamabad, Pakistan"
+
+  cache_path: "data/campus_graph.graphml"
+
+logging:
+  level: "INFO"
